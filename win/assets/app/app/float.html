@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'" />
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    body { width: 124px; height: 50px; overflow: hidden; }
+    .pill-win {
+      width: 124px; height: 50px; background: #FFFFFF;
+      border: 1px solid #E2E2E2; border-radius: 25px;
+      display: flex; align-items: center; cursor: pointer;
+      position: relative;
+    }
+    .badge {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--green-pill);
+      margin-left: 8px; display: flex; align-items: center; justify-content: center;
+      flex: none;
+    }
+    .badge svg { width: 18px; height: 15px; }
+    .meta { margin-left: 8px; line-height: 1.15; }
+    .speed { font-size: 10px; font-weight: 700; color: var(--orange); }
+    .count { font-size: 10px; color: #8C8C8C; }
+  </style>
+</head>
+<body>
+  <div class="pill-win" id="pill">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 9.5a11 11 0 0 1 16 0"/><path d="M7 13a7 7 0 0 1 10 0"/><circle cx="12" cy="19" r="1.1" fill="#fff" stroke="none"/>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="speed" id="speed">0 B/s</div>
+      <div class="count" id="count">0</div>
+    </div>
+  </div>
+  <script src="js/float.js"></script>
+</body>
+</html>
