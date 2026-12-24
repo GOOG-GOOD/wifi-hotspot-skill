@@ -1,0 +1,53 @@
+{
+  "name": "wifi-hotspot-win",
+  "version": "1.0.0",
+  "description": "Windows WiFi 热点控制工具（netsh 承载网络 + ICS）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --dir"
+  },
+  "author": "Doubao",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.7.6",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.doubao.wifihotspot",
+    "productName": "WiFi热点",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
