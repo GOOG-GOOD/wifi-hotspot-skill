@@ -47,6 +47,7 @@ def draw_wifi_glyph(painter, rect, color=WHITE, width_scale=0.055):
     painter.save()
     pen = QPen(color)
     pen.setWidthF(max(1.2, rect.width() * width_scale))
+    pen.setCapStyle(Qt.RoundCap)
     painter.setPen(pen)
     painter.setBrush(Qt.NoBrush)
     cx = rect.center().x()
