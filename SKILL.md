@@ -64,8 +64,8 @@ postrm 会删除本程序创建的 `WiFiHotspot` 连接，不动其它连接。�
 | `assets/app-root/deb/DEBIAN/control` | 包名 `wifi-hotspot`、版本、依赖（`__ARCH__`/`__SIZE__` 由打包脚本替换） |
 | `assets/app-root/deb/DEBIAN/postinst` / `postrm` | 刷新图标缓存/桌面库；卸载时清理 `WiFiHotspot` 连接 |
 | `scripts/build_deb.py` | 纯 Python 手写 ar 归档，无需 dpkg-deb |
-| `scripts/restore_assets.py` | 克隆后从 base64 文本还原图标 PNG（打包前执行一次） |
-| `assets/icon/wifi-hotspot.png.b64` | 图标的 base64 文本备份 |
+| `scripts/restore_assets.py` | 克隆后从 gzip+base64 分段还原图标 PNG（打包前执行一次） |
+| `assets/icon/parts/` | 图标的 gzip+base64 分段（part_00.txt … part_07.txt） |
 | `assets/build.sh` | Linux 一键打包，优先 dpkg-deb，缺失时退回纯 Python 脚本 |
 
 ## 关键实现事实（改代码前先核对）

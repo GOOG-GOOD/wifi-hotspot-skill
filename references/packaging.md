@@ -28,7 +28,7 @@ assets/app-root/
 
 ## 克隆后先还原图标（仅一次）
 
-图标以 base64 文本入库，打包前先还原：
+图标先 gzip 压缩再做 base64，切分为 `assets/icon/parts/part_00.txt …` 分段存储；打包前先还原：
 
 ```bash
 python3 scripts/restore_assets.py
@@ -81,4 +81,4 @@ python3 scripts/build_deb.py amd64
 
 - 开发机为 Windows，deb 未在真机 Linux 完整安装验证；首次出包后建议在目标机走一遍安装 → 开启热点 → 卸载流程。
 - 5GHz 未开放，固定 2.4GHz（`band bg`）以保证老网卡兼容。
-- 图标 PNG 以 base64 文本（`assets/icon/wifi-hotspot.png.b64`）入库，由 `scripts/restore_assets.py` 还原；仓库内不直接存放二进制 PNG。
+- 图标 PNG 先 gzip 压缩再 base64，分段存放于 `assets/icon/parts/`，由 `scripts/restore_assets.py` 还原；仓库内不直接存放二进制 PNG。
