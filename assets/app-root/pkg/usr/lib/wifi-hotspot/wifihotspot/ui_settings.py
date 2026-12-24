@@ -84,8 +84,9 @@ class SettingsDialog(QDialog):
         side_lay.setContentsMargins(4, 14, 4, 8)
         side_lay.setSpacing(2)
         self.nav_buttons = []
-        for idx, (kind, text) in enumerate(("wifi", "WiFi设置"), ("plane", "快传设置"),
-                                            ("shield", "安全防护"), ("gear", "高级设置")):
+        nav_items = [("wifi", "WiFi设置"), ("plane", "快传设置"),
+                     ("shield", "安全防护"), ("gear", "高级设置")]
+        for idx, (kind, text) in enumerate(nav_items):
             btn = widgets.NavButton(kind, text, idx)
             btn.clicked.connect(lambda i=idx: self.switch_page(i))
             self.nav_buttons.append(btn)
