@@ -181,7 +181,8 @@ class Application(object):
             return
         running = self.backend.is_running()
         self._running = running
-        self._last_state = self.on_tick(running, len(self.backend.clients()) if running else 0)
+        self._last_state = running
+        self.on_tick(running, len(self.backend.clients()) if running else 0)
         if running and self.cfg.get("float", False) and not self.main.isVisible():
             self.float.show_pill()
 
