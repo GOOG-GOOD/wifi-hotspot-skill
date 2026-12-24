@@ -128,7 +128,7 @@ function hideOverlay(id) { $(id).classList.remove("show"); }
 
 /* ---------- 设置 ---------- */
 function openSettings() {
-  $("ssidEdit").value = cfg.ss;
+  $("ssidEdit").value = cfg.ssid;
   $("pwdEdit").value = cfg.key;
   $("chkTaskbar").checked = !!cfg.taskbar;
   $("chkFloat").checked = !!cfg.float;
@@ -148,12 +148,12 @@ async function loadDisks() {
     (res.Disks || []).forEach((d) => {
       const lab = document.createElement("label");
       lab.className = "check";
-      lab.innerHTML = "<input type=\"checkbox\" checked /> " + d;
+      lab.innerHTML = '<input type="checkbox" checked /> ' + d;
       box.appendChild(lab);
     });
   } catch (e) {}
   if (!box.children.length) {
-    box.innerHTML = '<div class="sub-label">未检测到</div>';
+    box.innerHTML = '<div class="sub-label">未检测到磁盘</div>';
   }
 }
 
@@ -180,9 +180,9 @@ async function applySettings() {
     key = key || cfg.key;
   }
 
-  const oldSsid = cfg.ss;
+  const oldSsid = cfg.ssid;
   const oldKey = cfg.key;
-  cfg.ss = ssid;
+  cfg.ssid = ssid;
   cfg.key = key;
   cfg.taskbar = $("chkTaskbar").checked;
   cfg.float = $("chkFloat").checked;
@@ -233,13 +233,13 @@ function wifiPayload(ssid, key) {
 }
 
 async function openQr() {
-  $("qrName").textContent = "WiFi：" + cfg.ss;
+  $("qrName").textContent = "WiFi：" + cfg.ssid;
   $("qrPwd").textContent = "密码：" + cfg.key;
   const box = $("qrBox");
   box.innerHTML = "";
   showOverlay("qrOverlay");
   try {
-    const url = await window.api.getQr(wifiPayload(cfg.ss, cfg.key));
+    const url = await window.api.getQr(wifiPayload(cfg.ssid, cfg.key));
     if (url) {
       const img = document.createElement("img");
       img.src = url;
@@ -261,7 +261,7 @@ function applyFloat() {
 
 /* ---------- 事件绑定 ---------- */
 $("bigToggle").addEventListener("click", toggleHotspot);
-$("copySsid").addEventListener("click", () => copyText(cfg.ss));
+$("copySsid").addEventListener("click", () => copyText(cfg.ssid));
 $("copyKey").addEventListener("click", () => copyText(cfg.key));
 $("lnkSettings").addEventListener("click", openSettings);
 $("lnkQr").addEventListener("click", openQr);
@@ -281,7 +281,7 @@ $("hidePwd").addEventListener("click", () => {
 });
 $("swDns").addEventListener("click", () => $("swDns").classList.toggle("on"));
 $("swLeech").addEventListener("click", () => $("swLeech").classList.toggle("on"));
-$("copyQr").addEventListener("click", () => copyText(wifiPayload(cfg.ss, cfg.key)));
+$("copyQr").addEventListener("click", () => copyText(wifiPayload(cfg.ssid, cfg.key)));
 
 // 点击遮罩关闭（设置除外）
 ["qrOverlay", "clientsOverlay"].forEach((id) => {
