@@ -1,0 +1,211 @@
+:root {
+  --green: #5CB85C;
+  --green-dark: #4A9A4A;
+  --green-link: #469646;
+  --green-pill: #22BE6E;
+  --orange: #F07034;
+  --gray-text: #444444;
+  --gray-sub: #8C8C8C;
+  --side-gray: #F7F7F7;
+  --line-gray: #E8E8E8;
+  --red-risk: #DC5050;
+  --blue-link: #7E9EC8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Microsoft YaHei UI", "Source Han Sans CN", "Noto Sans CJK SC", sans-serif;
+  background: #FFFFFF;
+  color: var(--gray-text);
+  user-select: none;
+}
+
+/* ---------- 主窗 ---------- */
+.main {
+  width: 355px;
+  height: 498px;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+}
+
+.body {
+  flex: 1;
+  padding: 18px 22px 10px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.big-row { display: flex; justify-content: center; }
+
+.big-toggle {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F4F4F4;
+  border: 1px solid #CECECE;
+  transition: background .15s;
+}
+.big-toggle.on { background: var(--green); border-color: var(--green); }
+.big-toggle svg { width: 56px; height: 56px; }
+.check-badge {
+  position: absolute; right: 13px; bottom: 13px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--green-pill);
+  display: none; align-items: center; justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+.big-toggle.on .check-badge { display: flex; }
+.check-badge svg { width: 14px; height: 14px; }
+
+.state-label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9C9C9C;
+}
+.state-label.on { color: var(--green-dark); }
+
+.hint-label {
+  text-align: center;
+  font-size: 11px;
+  color: #A8A8A8;
+}
+
+.card {
+  background: #FAFAFA;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-row { display: flex; align-items: center; gap: 8px; }
+.info-row .name { font-size: 11px; color: var(--gray-sub); width: 38px; }
+.info-row .value { flex: 1; font-size: 12px; font-weight: 700; color: #333333; word-break: break-all; }
+.link { color: var(--green-link); font-size: 11px; cursor: pointer; }
+.link.gray { color: #969696; }
+
+.links { display: flex; justify-content: center; gap: 18px; }
+.links .link { font-size: 12px; }
+
+.spacer { flex: 1; }
+
+.status-bar {
+  height: 34px;
+  background: #F7F7F7;
+  border-top: 1px solid #EDEDED;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+}
+.status-bar .status { font-size: 11px; color: #7A7A7A; flex: 1; }
+
+/* ---------- 通用弹窗 ---------- */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.28);
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 50;
+}
+.overlay.show { display: flex; }
+
+.dialog {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+/* ---------- 设置窗 559x361 ---------- */
+.settings-dialog { width: 559px; height: 361px; display: flex; }
+.settings-side {
+  width: 96px;
+  background: var(--side-gray);
+  padding: 14px 4px 8px 4px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.nav-btn {
+  height: 62px;
+  border-radius: 14px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+  color: #969696; cursor: pointer;
+  font-size: 11px;
+}
+.nav-btn.active { background: #FFFFFF; color: var(--green); font-weight: 700; }
+.nav-btn svg { width: 26px; height: 26px; }
+.settings-right { flex: 1; padding: 8px 14px 10px 14px; display: flex; flex-direction: column; }
+.settings-pages { flex: 1; position: relative; }
+.settings-page { position: absolute; inset: 0; overflow-y: auto; display: none; }
+.settings-page.active { display: block; }
+.settings-footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 6px; }
+
+.title-label { font-size: 12px; font-weight: 700; color: var(--green-dark); }
+.plain-label { font-size: 11px; color: var(--gray-text); }
+.sub-label { font-size: 11px; color: var(--gray-sub); }
+
+.row-line { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.row-line input[type=text], .row-line input[type=password] {
+  border: 1px solid #D5D5D5; border-radius: 3px;
+  padding: 2px 6px; height: 24px; font-size: 12px; width: 190px; color: #333;
+  outline: none;
+}
+.row-line input:focus { border-color: var(--green); }
+
+.setting-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.setting-row .texts { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.setting-row .title { font-size: 12px; font-weight: 700; color: var(--green-dark); }
+.setting-row .desc { font-size: 11px; color: var(--gray-sub); }
+
+.hline { height: 1px; background: var(--line-gray); margin: 4px 0; }
+
+/* 开关 */
+.switch {
+  width: 44px; height: 22px; border-radius: 11px;
+  background: #D6D6D6; position: relative; cursor: pointer; flex: none;
+}
+.switch.on { background: var(--green); }
+.switch .knob {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  border-radius: 50%; background: #FFFFFF; transition: left .15s;
+}
+.switch.on .knob { left: 24px; }
+.switch.disabled { opacity: .5; cursor: default; }
+
+/* 胶囊按钮 */
+.pill {
+  height: 26px; padding: 0 18px; border-radius: 13px; border: none;
+  cursor: pointer; font-size: 12px; color: #FFFFFF; background: var(--green);
+}
+.pill.ghost { background: #FFFFFF; border: 1px solid #CBCBCB; color: #5A5A5A; }
+.pill:hover { background: #46A846; }
+.pill.ghost:hover { border-color: var(--green); color: var(--green-dark); }
+
+.check { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 0; }
+.check input { accent-color: var(--green); }
+
+/* ---------- 扫码窗 340x430 ---------- */
+.qr-dialog { width: 340px; height: 430px; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.qr-box { flex: 1; display: flex; align-items: center; justify-content: center; }
+.qr-box canvas, .qr-box img { width: 280px; height: 280px; }
+.qr-name { font-size: 13px; font-weight: 700; color: #333; }
+.qr-pwd { font-size: 12px; color: #666; }
+
+/* ---------- 设备窗 300x260 ---------- */
+.clients-dialog { width: 300px; height: 260px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.clients-title { font-size: 12px; font-weight: 700; color: #333; }
+.client-item { font-size: 12px; color: #555; padding: 3px 0; }
+
+.muted { color: #A0A0A0; font-size: 10px; }
