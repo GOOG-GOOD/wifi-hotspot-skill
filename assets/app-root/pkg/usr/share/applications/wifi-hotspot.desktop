@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=WiFi 热点
+Name[en_US]=WiFi Hotspot
+GenericName=网络热点
+Comment=把有线网络共享成 WiFi 热点
+Exec=wifi-hotspot
+Icon=wifi-hotspot
+Terminal=false
+Categories=Network;Settings;
+Keywords=wifi;hotspot;热点;
+StartupNotify=false

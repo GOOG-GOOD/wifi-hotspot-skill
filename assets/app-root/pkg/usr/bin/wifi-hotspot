@@ -1,0 +1,17 @@
+#!/bin/sh
+# WiFi 热点启动器：普通用户经 pkexec 提权后以 root 运行（nmcli 建热点需要 root）。
+APP_DIR=/usr/lib/wifi-hotspot
+PYTHONPATH="$APP_DIR"
+export PYTHONPATH
+
+if [ "$(id -u)" -eq 0 ]; then
+    exec python3 -m wifihotspot "$@"
+fi
+
+if command -v pkexec >/dev/null 2>&1; then
+    exec pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" PYTHONPATH="$APP_DIR" \
+        python3 -m wifihotspot "$@"
+fi
+
+echo "需要管理员权限运行：sudo wifi-hotspot" >&2
+exec sudo -E env PYTHONPATH="$APP_DIR" python3 -m wifihotspot "$@"

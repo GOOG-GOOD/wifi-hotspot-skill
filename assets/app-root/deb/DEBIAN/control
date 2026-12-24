@@ -1,0 +1,13 @@
+Package: wifi-hotspot
+Version: 1.0.0
+Section: net
+Priority: optional
+Architecture: __ARCH__
+Depends: python3 (>=3.7), python3-pyqt5, network-manager
+Recommends: python3-qrcode
+Maintainer: WiFi Hotspot <wifi-hotspot@localhost>
+Installed-Size: __SIZE__
+Description: WiFi 热点（统信 UOS 版）
+ 把有线网络一键共享成 WiFi 热点，界面与原 Windows 版保持一致：
+ 绿色圆标开关、名称/密码展示、四页设置窗、托盘图标和流量悬浮胶囊。
+ 热点由 NetworkManager(nmcli) 的 ipv4.method=shared 实现，不需要手工配置。
