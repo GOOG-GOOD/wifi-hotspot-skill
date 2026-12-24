@@ -18,10 +18,10 @@ wifi-hotspot-skill/
 │   └── troubleshooting.md      # 报错现象对照处理
 ├── scripts/
 │   ├── build_deb.py            # 纯 Python 打包（无需 dpkg-deb）
-│   └── restore_assets.py       # 克隆后从 base64 还原图标 PNG
+│   └── restore_assets.py       # 克隆后从 gzip+base64 分段还原图标 PNG
 └── assets/
     ├── build.sh                # Linux 一键打包脚本
-    ├── icon/wifi-hotspot.png.b64  # 图标 base64 文本
+    ├── icon/parts/             # 图标 gzip+base64 分段（part_00.txt …）
     └── app-root/               # deb 数据根与控制信息（源码 + desktop + 图标 + DEBIAN）
 ```
 
