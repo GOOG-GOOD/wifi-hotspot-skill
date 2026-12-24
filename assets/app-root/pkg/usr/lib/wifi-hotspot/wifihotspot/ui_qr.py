@@ -55,7 +55,7 @@ class QrDialog(QDialog):
 
         pwd = QLabel("密码：%s" % key)
         pwd.setAlignment(Qt.AlignCenter)
-        pwd.setFont(theme.qfont(7.5))
+        pwd.setFont(theme.qfont(9))
         pwd.setStyleSheet("color: #666666;")
         lay.addWidget(pwd)
 
